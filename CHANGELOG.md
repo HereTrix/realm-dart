@@ -1,7 +1,7 @@
 ## vNext (TBD)
 
 ### Enhancements
-* None
+* Add Swift Package Manager support for iOS and macOS. CocoaPods is still supported. With Swift Package Manager the bundle id reported by Realm is the application's bundle identifier instead of the name in `pubspec.yaml`, and the install and metrics build phases do not run.
 
 ### Fixed
 * None

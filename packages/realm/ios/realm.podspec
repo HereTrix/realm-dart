@@ -28,8 +28,8 @@ Pod::Spec.new do |s|
   s.license                   = { :file => '../LICENSE' }
   s.author                    = { 'Realm' => 'help@realm.io' }
   s.source                    = { :path => '.' }
-  s.source_files              = 'Classes/**/*'
-  s.public_header_files       = 'Classes/**/*.h'
+  s.source_files              = 'realm/Sources/**/*.{h,mm,swift}'
+  s.public_header_files       = 'realm/Sources/realm_native/include/**/*.h'
   s.vendored_frameworks       = 'realm_dart.xcframework'
   s.dependency                  'Flutter'
   s.platform                  = :ios, '8.0'
@@ -51,5 +51,5 @@ Pod::Spec.new do |s|
                                     :execution_position => :before_compile
                                   }
                                 ]
-  s.resource_bundles          = { 'realm_privacy' => [ 'Resources/PrivacyInfo.xcprivacy' ] }
+  s.resource_bundles          = { 'realm_privacy' => [ 'realm/Sources/realm/PrivacyInfo.xcprivacy' ] }
 end

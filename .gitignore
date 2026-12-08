@@ -23,3 +23,6 @@ doc/api/
 
 # custom lint
 custom_lint.log
+
+# Locally built binaries used by Swift Package Manager
+**/realm/Frameworks/
