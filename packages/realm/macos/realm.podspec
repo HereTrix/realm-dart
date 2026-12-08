@@ -45,7 +45,7 @@ Pod::Spec.new do |s|
   s.license                   = { :file => '../LICENSE' }
   s.author                    = { 'Realm' => 'help@realm.io' }
   s.source                    = { :path => '.' }
-  s.source_files              = 'Classes/**/*'
+  s.source_files              = 'realm/Sources/**/*.{h,mm,swift}'
   s.dependency                  'FlutterMacOS'
 
   s.platform                  = :osx, '10.11'
@@ -65,5 +65,5 @@ Pod::Spec.new do |s|
                                     :execution_position => :before_compile
                                   }
                                 ]
-  s.resource_bundles          = { 'realm_privacy' => [ 'Resources/PrivacyInfo.xcprivacy' ] }
+  s.resource_bundles          = { 'realm_privacy' => [ 'realm/Sources/realm/PrivacyInfo.xcprivacy' ] }
 end

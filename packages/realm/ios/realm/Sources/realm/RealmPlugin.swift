@@ -18,11 +18,19 @@
 
 import Flutter
 import UIKit
+// With Swift Package Manager the native code is a separate module.
+// With CocoaPods it is part of this one.
+#if SWIFT_PACKAGE
+import realm_native
+#endif
 
-public class SwiftRealmPlugin: NSObject, FlutterPlugin {
+public class RealmPlugin: NSObject, FlutterPlugin {
   public static func register(with registrar: FlutterPluginRegistrar) {
+    // Dart looks these up by name. Referencing them keeps the linker from
+    // dropping them when the plugin is linked statically.
+    _ = realm_dart_get_bundle_id()
     let channel = FlutterMethodChannel(name: "realm", binaryMessenger: registrar.messenger())
-    let instance = SwiftRealmPlugin()
+    let instance = RealmPlugin()
     registrar.addMethodCallDelegate(instance, channel: channel)
   }
 

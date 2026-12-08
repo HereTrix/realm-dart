@@ -25,19 +25,24 @@ final _pluginLib = () {
   }
 
   if (Platform.isIOS) {
-    return DynamicLibrary.executable();
+    return DynamicLibrary.process();
   }
 
   String plugin = Platform.isWindows
       ? 'realm_plugin.dll'
       : Platform.isMacOS
-          ? 'realm.framework/realm' // use catalyst
+          ? 'realm.framework/realm' // CocoaPods
           : Platform.isLinux
               ? "librealm_plugin.so"
               : throw UnsupportedError("Platform ${Platform.operatingSystem} is not supported");
 
-  final pluginLib = DynamicLibrary.open(plugin);
-  return pluginLib;
+  try {
+    return DynamicLibrary.open(plugin);
+  } on ArgumentError {
+    // Swift Package Manager links the plugin into the application, so there is no framework to open
+    if (Platform.isMacOS) return DynamicLibrary.process();
+    rethrow;
+  }
 }();
 
 const realmCore = RealmCore();
